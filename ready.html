@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daylite Digital | Get Started — Proudly Namibian Product 🇳🇦</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:   #F4EFE4;
+  --forest:  #1C3A2B;
+  --leaf:    #2D6A4F;
+  --moss:    #40916C;
+  --sage:    #74C69D;
+  --ochre:   #C97D1A;
+  --amber:   #E9A825;
+  --ink:     #0F1F16;
+  --white:   #FDFAF4;
+  --gold:    #FFD700;
+  --red:     #CC0000;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* grain */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");opacity:0.03;pointer-events:none;z-index:9999;mix-blend-mode:overlay;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(15,31,22,0.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(116,198,157,0.1);}
+.nav-logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.1rem;color:var(--cream);text-decoration:none;letter-spacing:-0.01em;}
+.nav-logo span{color:var(--sage);}
+.nav-back{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);text-decoration:none;transition:color 0.2s;}
+.nav-back:hover{color:var(--cream);}
+.nav-flag{font-size:1.2rem;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#0a1a10 0%,var(--ink) 50%,#0a0a0a 100%);}
+#hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(45,106,79,0.12) 0%,transparent 65%);pointer-events:none;}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--sage);margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.7s 0.2s forwards;}
+.hero-title{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(3rem,8vw,7rem);line-height:0.9;letter-spacing:-0.02em;color:var(--cream);margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+.hero-title em{font-style:italic;color:var(--sage);}
+.hero-sub{font-size:1.05rem;line-height:1.85;color:rgba(244,239,228,0.55);max-width:560px;margin:0 auto 2.5rem;font-weight:300;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
+.hero-badges{display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+.hero-badge{font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;background:rgba(116,198,157,0.08);border:1px solid rgba(116,198,157,0.2);color:var(--sage);padding:0.3rem 0.7rem;border-radius:2rem;}
+.hero-scroll{opacity:0;animation:fadeUp 0.8s 1s forwards;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;color:rgba(244,239,228,0.3);text-transform:uppercase;}
+.scroll-dot{display:block;width:4px;height:4px;border-radius:50%;background:var(--sage);margin:0.5rem auto 0;animation:bounce 2s ease-in-out infinite;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(255,215,0,0.15)}50%{box-shadow:0 0 40px rgba(255,215,0,0.3)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* PRODUCTS SECTION */
+#products{padding:5rem 0;background:var(--ink);}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem;}
+.section-label{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--sage);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.7rem;}
+.section-label::before{content:'';width:20px;height:1.5px;background:var(--sage);display:inline-block;}
+.section-title{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2rem,4vw,3.5rem);line-height:0.95;color:var(--cream);margin-bottom:3rem;}
+.section-title em{font-style:italic;color:var(--sage);}
+
+/* PRODUCT CARDS */
+.products-grid{display:flex;flex-direction:column;gap:1.5rem;}
+
+.product-card{background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.07);border-radius:1.5rem;overflow:hidden;transition:all 0.35s;display:grid;grid-template-columns:260px 1fr 200px;}
+.product-card:hover{transform:translateY(-4px);border-color:rgba(116,198,157,0.25);box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+
+/* LEFT */
+.pc-left{padding:2.5rem 2rem;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(255,255,255,0.06);}
+.pc-num{font-family:'Fraunces',serif;font-weight:900;font-size:4rem;color:rgba(255,255,255,0.04);line-height:1;}
+.pc-icon{font-size:2.5rem;margin-bottom:0.6rem;display:block;}
+.pc-name{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem;line-height:1;color:var(--cream);margin-bottom:0.3rem;}
+.pc-type{font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;}
+.pc-price-label{font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(244,239,228,0.3);display:block;margin-bottom:0.1rem;}
+.pc-price{font-family:'Fraunces',serif;font-weight:900;font-size:2.8rem;line-height:1;}
+
+/* MID */
+.pc-mid{padding:2.5rem 2rem;}
+.pc-desc{font-size:0.92rem;line-height:1.85;color:rgba(244,239,228,0.55);margin-bottom:1.2rem;font-weight:300;}
+.pc-desc strong{color:var(--cream);font-weight:600;}
+.pc-features{list-style:none;margin-bottom:1.2rem;}
+.pc-features li{font-size:0.83rem;color:rgba(244,239,228,0.45);padding:0.32rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:0.6rem;}
+.pc-features li::before{content:'✓';flex-shrink:0;font-weight:700;}
+.tag-row{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem;}
+.tag{font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.08em;padding:0.2rem 0.5rem;border-radius:1rem;border:1px solid;}
+
+/* RIGHT */
+.pc-right{padding:2.5rem 1.8rem;display:flex;flex-direction:column;justify-content:center;gap:0.8rem;border-left:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);}
+.pc-btn{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.9rem 1.2rem;border-radius:2rem;cursor:pointer;text-decoration:none;display:block;text-align:center;transition:all 0.25s;border:none;}
+.pc-btn:hover{transform:translateY(-2px);}
+.pc-btn.primary{color:var(--ink);}
+.pc-btn.outline{background:transparent;border:1.5px solid rgba(255,255,255,0.15);color:rgba(244,239,228,0.6);}
+.pc-btn.outline:hover{border-color:rgba(255,255,255,0.4);color:var(--cream);}
+.pc-note{font-family:'DM Mono',monospace;font-size:0.55rem;color:rgba(244,239,228,0.25);line-height:1.7;text-align:center;}
+
+/* PAYMENT METHODS */
+.payment-row{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.5rem;}
+.pay-chip{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.08em;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:rgba(244,239,228,0.45);padding:0.2rem 0.5rem;border-radius:0.4rem;}
+
+/* INDIVIDUAL CARD THEMES */
+/* ADS - Green */
+.card-ads{--pc-accent:#74C69D;--pc-accent-bg:rgba(116,198,157,0.08);}
+.card-ads .pc-left{background:rgba(45,106,79,0.08);}
+.card-ads .pc-type{color:var(--sage);}
+.card-ads .pc-price{color:var(--sage);}
+.card-ads .pc-features li::before{color:var(--sage);}
+.card-ads .pc-btn.primary{background:var(--sage);}
+.card-ads .pc-btn.primary:hover{background:#95d5b2;}
+
+/* LAH - Red */
+.card-lah{--pc-accent:#CC0000;}
+.card-lah .pc-left{background:rgba(204,0,0,0.08);}
+.card-lah .pc-type{color:#ff6666;}
+.card-lah .pc-price{color:#cc0000;}
+.card-lah .pc-features li::before{color:#cc0000;}
+.card-lah .pc-btn.primary{background:#cc0000;color:#fff;}
+.card-lah .pc-btn.primary:hover{background:#ff0000;}
+
+/* Moon - Gold */
+.card-moon{--pc-accent:#FFD700;}
+.card-moon .pc-left{background:rgba(255,215,0,0.05);}
+.card-moon .pc-type{color:var(--gold);}
+.card-moon .pc-price{color:var(--gold);}
+.card-moon .pc-features li::before{color:var(--gold);}
+.card-moon .pc-btn.primary{background:var(--gold);color:#3d2200;}
+.card-moon .pc-btn.primary:hover{background:#ffe87c;}
+.card-moon:hover{border-color:rgba(255,215,0,0.25);animation:glow 3s ease-in-out infinite;}
+
+/* Legacy - Amber */
+.card-legacy{--pc-accent:#E9A825;}
+.card-legacy .pc-left{background:rgba(201,125,26,0.08);}
+.card-legacy .pc-type{color:var(--amber);}
+.card-legacy .pc-price{color:var(--ochre);}
+.card-legacy .pc-features li::before{color:var(--amber);}
+.card-legacy .pc-btn.primary{background:var(--ochre);color:#fff;}
+.card-legacy .pc-btn.primary:hover{filter:brightness(1.15);}
+
+/* TRUST STRIP */
+#trust-strip{background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
+.trust-inner{display:flex;justify-content:center;align-items:center;gap:3rem;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:0.6rem;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:rgba(244,239,228,0.35);}
+.trust-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);}
+
+/* HOW IT WORKS */
+#how{padding:5rem 0;background:linear-gradient(180deg,var(--ink) 0%,#0a1510 100%);}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;}
+.step{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:1rem;padding:1.8rem 1.4rem;text-align:center;transition:all 0.3s;}
+.step:hover{border-color:rgba(116,198,157,0.2);background:rgba(116,198,157,0.04);}
+.step-num{font-family:'Fraunces',serif;font-weight:900;font-size:3rem;color:rgba(255,255,255,0.04);line-height:1;margin-bottom:0.5rem;}
+.step-icon{font-size:1.8rem;margin-bottom:0.7rem;display:block;}
+.step-title{font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:var(--cream);margin-bottom:0.4rem;}
+.step-desc{font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(244,239,228,0.4);line-height:1.6;}
+
+/* PAYMENT METHODS SECTION */
+#payments{padding:4rem 0;background:#0a0a0a;}
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.pay-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:1rem;padding:2rem;text-align:center;transition:all 0.3s;}
+.pay-card:hover{transform:translateY(-3px);}
+.pay-card-icon{font-size:2.5rem;margin-bottom:1rem;display:block;}
+.pay-card-title{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;color:var(--cream);margin-bottom:0.5rem;}
+.pay-card-desc{font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(244,239,228,0.4);line-height:1.6;}
+
+/* FOOTER */
+footer{background:#050c08;border-top:1px solid rgba(116,198,157,0.1);padding:3rem 2rem;text-align:center;}
+.footer-logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem;color:var(--cream);margin-bottom:0.5rem;}
+.footer-logo span{color:var(--sage);}
+.footer-info{font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(244,239,228,0.3);line-height:2;letter-spacing:0.05em;}
+.footer-badges{display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;}
+.footer-badge{font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;background:rgba(116,198,157,0.06);border:1px solid rgba(116,198,157,0.15);color:rgba(116,198,157,0.6);padding:0.25rem 0.6rem;border-radius:2rem;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .product-card{grid-template-columns:1fr;}
+  .pc-right{border-left:none;border-top:1px solid rgba(255,255,255,0.06);}
+  .steps-grid{grid-template-columns:1fr 1fr;}
+  .pay-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  nav{padding:0.9rem 1.2rem;}
+  .steps-grid{grid-template-columns:1fr;}
+  .hero-title{font-size:3rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://daylitedigital.com" class="nav-logo">Daylite <span>Digital</span></a>
+  <a href="https://daylitedigital.com" class="nav-back">← Back to Main Site</a>
+  <span class="nav-flag">🇳🇦</span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div style="position:relative;z-index:2;max-width:700px;margin:0 auto;">
+    <div class="hero-eyebrow">CuzinPower Entertainment & Production Presents · Proudly Namibian Product 🇳🇦</div>
+    <h1 class="hero-title">
+      Get <em>Started.</em><br>Change Your Life.
+    </h1>
+    <p class="hero-sub">
+      5 digital products. Africa, the Caribbean and the world.
+      Blockchain secured. Moon powered. Built in <strong style="color:var(--cream);">Lüderitz, Namibia.</strong>
+    </p>
+    <div class="hero-badges">
+      <span class="hero-badge">🌍 ADS App</span>
+      <span class="hero-badge">🤝 LAH App</span>
+      <span class="hero-badge">🌕 Moon Bank</span>
+      <span class="hero-badge">🚀 LaunchPad $100</span>
+      <span class="hero-badge">💰 Blueprint $300</span>
+    </div>
+    <div class="hero-scroll">Scroll to choose your product<span class="scroll-dot"></span></div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div id="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-dot"></span>Blockchain Secured</div>
+    <div class="trust-item"><span class="trust-dot"></span>Polygon & BNB Chain</div>
+    <div class="trust-item"><span class="trust-dot"></span>NFT Verified</div>
+    <div class="trust-item"><span class="trust-dot"></span>Instant Digital Access</div>
+    <div class="trust-item"><span class="trust-dot"></span>Moon Powered</div>
+    <div class="trust-item"><span class="trust-dot"></span>10+ Countries</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="section-label reveal">5 Digital Products · Choose Yours</div>
+    <h2 class="section-title reveal">What We <em>Offer.</em></h2>
+
+    <div class="products-grid">
+
+      <!-- 01 ADS -->
+      <div class="product-card card-ads reveal">
+        <div class="pc-left">
+          <div>
+            <div class="pc-num">01</div>
+            <span class="pc-icon">🌍</span>
+            <div class="pc-name">African Digital Safari</div>
+            <div class="pc-type">ADS App · Tourism Initiative</div>
+          </div>
+          <div>
+            <span class="pc-price-label">Starting from</span>
+            <div class="pc-price">$149</div>
+          </div>
+        </div>
+        <div class="pc-mid">
+          <div class="tag-row">
+            <span class="tag" style="background:rgba(116,198,157,0.08);border-color:rgba(116,198,157,0.2);color:var(--sage);">🌍 Explorer $149</span>
+            <span class="tag" style="background:rgba(116,198,157,0.08);border-color:rgba(116,198,157,0.2);color:var(--sage);">⭐ Savanna $349</span>
+            <span class="tag" style="background:rgba(116,198,157,0.08);border-color:rgba(116,198,157,0.2);color:var(--sage);">🌊 Blue Horizon $699</span>
+          </div>
+          <p class="pc-desc">
+            <strong>Namibia's flagship digital tourism initiative.</strong>
+            Unlock curated African digital tour experiences across Africa, the Caribbean Islands and South America.
+            Now live in 10+ countries. NFT voucher — a digital certificate you truly own.
+          </p>
+          <ul class="pc-features">
+            <li>Digital brand presence, social media setup & audit</li>
+            <li>Curated Africa digital tour experience</li>
+            <li>Content strategy, community management & analytics</li>
+            <li>NFT voucher on Polygon — blockchain verified</li>
+            <li>$10 per voucher → BECSA ocean conservation on-chain</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag" style="background:rgba(201,125,26,0.08);border-color:rgba(201,125,26,0.2);color:var(--amber);">🇳🇦🇿🇦🇧🇼🇿🇲🇿🇼🇹🇿🇰🇪🇷🇼🇲🇿🇲🇼</span>
+            <span class="tag" style="background:rgba(0,107,63,0.08);border-color:rgba(0,107,63,0.2);color:#74c69d;">🇯🇲🇧🇧🇧🇷 + Caribbean & South America</span>
+          </div>
+          <div class="payment-row">
+            <span class="pay-chip">💳 Card via Transak</span>
+            <span class="pay-chip">⛓️ Blockchain</span>
+            <span class="pay-chip">🌕 Moon</span>
+          </div>
+        </div>
+        <div class="pc-right">
+          <a href="mailto:daylitedigital@gmail.com?subject=ADS Voucher - Explorer $149" class="pc-btn primary">Book ADS Voucher →</a>
+          <a href="mailto:daylitedigital@gmail.com?subject=ADS - View All Tiers" class="pc-btn outline">View All Tiers</a>
+          <div class="pc-note"><strong style="color:rgba(244,239,228,0.5);">Blockchain secured</strong><br>Polygon network · NFT receipt<br>#TourismForAll 🌍</div>
+        </div>
+      </div>
+
+      <!-- 02 LAH -->
+      <div class="product-card card-lah reveal d1">
+        <div class="pc-left">
+          <div>
+            <div class="pc-num">02</div>
+            <span class="pc-icon">🤝</span>
+            <div class="pc-name">Lend-A-Hand</div>
+            <div class="pc-type">LAH App · Creator Platform</div>
+          </div>
+          <div>
+            <span class="pc-price-label">Free to join · Earn instantly</span>
+            <div class="pc-price" style="font-size:1.8rem;">Upload. Earn.</div>
+          </div>
+        </div>
+        <div class="pc-mid">
+          <p class="pc-desc">
+            <strong>YouTube + TikTok = LAH. But better.</strong>
+            Dedicated to Michael Jackson 🕊️ — who visited Namibia in 1993 and fought for creator rights.
+            On LAH, your art belongs to YOU.
+          </p>
+          <ul class="pc-features">
+            <li>Short-form videos (TikTok module) — scrollable feed</li>
+            <li>Long-form videos & movies (YouTube module)</li>
+            <li>Live shows, premieres & watch parties</li>
+            <li>Creators paid instantly — you keep 95%</li>
+            <li>Content borrowing system between users</li>
+            <li>Moon-enabled payments & tips</li>
+          </ul>
+          <div style="background:rgba(204,0,0,0.08);border-left:2px solid #cc0000;padding:0.8rem 1rem;border-radius:0 0.5rem 0.5rem 0;font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(244,239,228,0.5);line-height:1.7;margin-bottom:0.8rem;">
+            🎟️ Tickets: Standard $5 · Premium $10<br>
+            🌿 $1–$2 per ticket → Education & school repairs
+          </div>
+          <div class="payment-row">
+            <span class="pay-chip">🌕 Moon</span>
+            <span class="pay-chip">⛓️ Blockchain</span>
+            <span class="pay-chip">💳 Old-school</span>
+          </div>
+        </div>
+        <div class="pc-right">
+          <a href="mailto:daylitedigital@gmail.com?subject=LAH - Join as Creator" class="pc-btn primary">Join LAH — Upload Now 🤝</a>
+          <a href="mailto:daylitedigital@gmail.com?subject=LAH - Watch as Guest" class="pc-btn outline">Watch as Guest</a>
+          <div class="pc-note">"Your Art. Your Rules.<br>Your Money." 🎨<br><br>🕊️ For MJ · For every artist</div>
+        </div>
+      </div>
+
+      <!-- 03 MOON -->
+      <div class="product-card card-moon reveal d2">
+        <div class="pc-left">
+          <div>
+            <div class="pc-num">03</div>
+            <span class="pc-icon">🌕</span>
+            <div class="pc-name">Moon Bank</div>
+            <div class="pc-type">Moon Token · BNB Chain</div>
+          </div>
+          <div>
+            <span class="pc-price-label">Free to set up</span>
+            <div class="pc-price" style="font-size:2rem;">Trade Globally</div>
+          </div>
+        </div>
+        <div class="pc-mid">
+          <p class="pc-desc">
+            <strong>Trade Globally with Mooney.</strong>
+            CuzinPower's utility token — built on BNB Chain via MetaMask 🦊.
+            Every hashtag post, every ADS voucher, every LAH ticket — rewarded in MOON.
+            Africa's first eco-digital community token.
+          </p>
+          <ul class="pc-features">
+            <li>BNB Chain — fast, low-cost transactions</li>
+            <li>Send Moon instantly to any member worldwide</li>
+            <li>Earn Moon from hashtag posts, purchases & referrals</li>
+            <li>Used for all paid content, tips & live shows on LAH</li>
+            <li>Traded via Moon Bank globally</li>
+          </ul>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:0.8rem;">
+            <div style="background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.12);border-radius:0.6rem;padding:0.8rem;text-align:center;">
+              <div style="font-family:'Fraunces',serif;font-weight:900;font-size:1.2rem;color:var(--gold);">40%</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.5rem;color:rgba(244,239,228,0.35);margin-top:0.2rem;">Community Rewards</div>
+            </div>
+            <div style="background:rgba(116,198,157,0.06);border:1px solid rgba(116,198,157,0.12);border-radius:0.6rem;padding:0.8rem;text-align:center;">
+              <div style="font-family:'Fraunces',serif;font-weight:900;font-size:1.2rem;color:var(--sage);">20%</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.5rem;color:rgba(244,239,228,0.35);margin-top:0.2rem;">Eco & Ocean Fund</div>
+            </div>
+          </div>
+          <div class="payment-row">
+            <span class="pay-chip">🦊 MetaMask</span>
+            <span class="pay-chip">💳 MoonPay</span>
+            <span class="pay-chip">⛓️ BNB Chain</span>
+          </div>
+        </div>
+        <div class="pc-right">
+          <a href="https://metamask.io" target="_blank" class="pc-btn primary">Install MetaMask 🦊</a>
+          <a href="mailto:daylitedigital@gmail.com?subject=Moon Bank - Get My Wallet" class="pc-btn outline">Get My Moon Wallet</a>
+          <div class="pc-note">Status: <strong style="color:var(--gold);">Launching Soon</strong><br>BNB Chain · Moon Bank<br>0.05% → Family Trust 👑</div>
+        </div>
+      </div>
+
+      <!-- 04 LAUNCHPAD -->
+      <div class="product-card card-legacy reveal">
+        <div class="pc-left">
+          <div>
+            <div class="pc-num">04</div>
+            <span class="pc-icon">🚀</span>
+            <div class="pc-name">LaunchPad</div>
+            <div class="pc-type">Legacy Builders · DGC Entry</div>
+          </div>
+          <div>
+            <span class="pc-price-label">One-time investment</span>
+            <div class="pc-price">$100</div>
+          </div>
+        </div>
+        <div class="pc-mid">
+          <p class="pc-desc">
+            <strong>More than a product — join the Digital Growth Community (DGC)!</strong>
+            Get essential tools and guidance to start your online business and transform your life.
+          </p>
+          <ul class="pc-features">
+            <li>Full LaunchPad digital framework & tools</li>
+            <li>Entry into the Digital Growth Community</li>
+            <li>One-time purchase — no hidden monthly fees</li>
+            <li>Immediate digital access after purchase</li>
+            <li>Available across all 10+ African countries</li>
+          </ul>
+          <div class="payment-row">
+            <span class="pay-chip">🌕 Moon</span>
+            <span class="pay-chip">⛓️ Blockchain</span>
+            <span class="pay-chip">💳 Card/Cash/Bank</span>
+          </div>
+        </div>
+        <div class="pc-right">
+          <a href="mailto:daylitedigital@gmail.com?subject=LaunchPad $100 - I want to join DGC" class="pc-btn primary">Get LaunchPad $100 →</a>
+          <div class="pc-note"><strong style="color:rgba(244,239,228,0.5);">$100 once</strong><br>No subscription<br>Instant digital access<br>DGC Community included</div>
+        </div>
+      </div>
+
+      <!-- 05 BLUEPRINT -->
+      <div class="product-card card-legacy reveal d1">
+        <div class="pc-left">
+          <div>
+            <div class="pc-num">05</div>
+            <span class="pc-icon">💰</span>
+            <div class="pc-name">Passive Daily Pay Blueprint</div>
+            <div class="pc-type">Legacy Builders · DGC Advanced</div>
+          </div>
+          <div>
+            <span class="pc-price-label">One-time investment</span>
+            <div class="pc-price">$300</div>
+          </div>
+        </div>
+        <div class="pc-mid">
+          <p class="pc-desc">
+            <strong>Take your skills further with the DGC.</strong>
+            Learn advanced strategies to grow passive income streams while connecting with a community dedicated to life-changing digital growth.
+          </p>
+          <ul class="pc-features">
+            <li>Passive Daily Pay Blueprint 2.0 — full programme</li>
+            <li>Advanced DGC community membership</li>
+            <li>Daily passive income digital strategies</li>
+            <li>One-time purchase — no hidden monthly fees</li>
+            <li>Immediate digital access after purchase</li>
+          </ul>
+          <div class="payment-row">
+            <span class="pay-chip">🌕 Moon</span>
+            <span class="pay-chip">⛓️ Blockchain</span>
+            <span class="pay-chip">💳 Card/Cash/Bank</span>
+          </div>
+        </div>
+        <div class="pc-right">
+          <a href="mailto:daylitedigital@gmail.com?subject=Passive Daily Pay Blueprint $300 - I want to join" class="pc-btn primary">Get Blueprint $300 →</a>
+          <div class="pc-note"><strong style="color:rgba(244,239,228,0.5);">$300 once</strong><br>No subscription<br>Instant digital access<br>Advanced DGC included</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-label reveal">Simple Process</div>
+    <h2 class="section-title reveal">How It <em>Works.</em></h2>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <span class="step-icon">👆</span>
+        <div class="step-title">Choose Your Product</div>
+        <div class="step-desc">Pick the product that matches your goal — tourism, creativity, income or payments</div>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-num">02</div>
+        <span class="step-icon">💳</span>
+        <div class="step-title">Pay Your Way</div>
+        <div class="step-desc">Moon token, blockchain crypto, or old-school card/cash/bank transfer — your choice</div>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-num">03</div>
+        <span class="step-icon">⛓️</span>
+        <div class="step-title">Blockchain Verified</div>
+        <div class="step-desc">Every transaction recorded on-chain. Your NFT receipt is yours forever. Transparent always.</div>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-num">04</div>
+        <span class="step-icon">🚀</span>
+        <div class="step-title">Access Instantly</div>
+        <div class="step-desc">Immediate digital access. No waiting. No shipping. No middleman. Just results.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT METHODS -->
+<section id="payments">
+  <div class="container">
+    <div class="section-label reveal">3 Ways to Pay</div>
+    <h2 class="section-title reveal">Your Money. <em>Your Method.</em></h2>
+    <div class="pay-grid">
+      <div class="pay-card reveal" style="border-color:rgba(255,215,0,0.12);">
+        <span class="pay-card-icon">🌕</span>
+        <div class="pay-card-title" style="color:var(--gold);">Moon Token</div>
+        <div class="pay-card-desc">Pay with MOON via MetaMask on BNB Chain. Instant. Borderless. No bank needed. The future of African digital payments.</div>
+      </div>
+      <div class="pay-card reveal d1" style="border-color:rgba(116,198,157,0.12);">
+        <span class="pay-card-icon">⛓️</span>
+        <div class="pay-card-title" style="color:var(--sage);">Blockchain Crypto</div>
+        <div class="pay-card-desc">Pay with any supported crypto on Polygon or BNB Chain. USDT, USDC, ETH, BNB. Secure. Traceable. Always yours.</div>
+      </div>
+      <div class="pay-card reveal d2" style="border-color:rgba(201,125,26,0.12);">
+        <span class="pay-card-icon">💳</span>
+        <div class="pay-card-title" style="color:var(--amber);">Old-School Methods</div>
+        <div class="pay-card-desc">Visa, Mastercard, bank transfer, cash. Processed via Transak. Same access. Same blockchain receipt. No crypto required.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Daylite <span>Digital</span></div>
+  <div class="footer-info">
+    A subsidiary of CuzinPower Entertainment and Production<br>
+    Founder &amp; CEO: Titus Shimuandi · Windhoek, Namibia<br>
+    daylitedigital.com · daylitedigital.com/ready<br>
+    #DayliteDigital · #AfricanDigitalSafari · #TourismForAll · #LendAHand
+  </div>
+  <div class="footer-badges">
+    <span class="footer-badge">🇳🇦 Proudly Namibian Product</span>
+    <span class="footer-badge">🌿 Eco-Conscious Business</span>
+    <span class="footer-badge">⛓️ Blockchain Powered</span>
+    <span class="footer-badge">🌊 BECSA Ocean Partner</span>
+    <span class="footer-badge">🌍 #TourismForAll</span>
+  </div>
+  <div style="margin-top:1.5rem;font-family:'DM Mono',monospace;font-size:0.55rem;color:rgba(244,239,228,0.15);">
+    © 2026 Daylite Digital · CuzinPower Entertainment and Production · All rights reserved · Windhoek, Namibia 🇳🇦
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'), i*80);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
